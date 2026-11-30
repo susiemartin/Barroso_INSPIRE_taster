@@ -74,7 +74,7 @@ And does this relationship differ between ancestry groups?
 
 # Before the taster session
 
-You will need to register on Posit Cloud
+You will need to register for the free option on Posit Cloud
 
 https://posit.cloud
 
@@ -131,7 +131,7 @@ Load the GWAS summary statistics:
 
 ```r
 eurofile <- "https://www.magicinvestigators.org/downloads/HbA1c_METAL_AfricanAmerican_updatedSept2018.txt.gz"
-eurodata <- read.csv(myfile)
+eurodata <- read.csv(eurofile)
 ```
 
 Inspect the dataset:
