@@ -8,15 +8,10 @@ In this gene-hunting treasure hunt, you will explore real genetic data to invest
 
 Using publicly available genome-wide association study (GWAS) summary statistics from:
 
->>
-The Trans-Ancestral Genomic Architecture of Glycaemic Traits
-
-Ji Chen et al.
-
-Nature Genetics 2021
-
-PUBMED: 34059833; PMC: 7610958; DOI: 10.1038/s41588-021-00852-9
->>
+>The Trans-Ancestral Genomic Architecture of Glycaemic Traits
+>Ji Chen et al.
+>Nature Genetics 2021
+>PUBMED: 34059833; PMC: 7610958; DOI: 10.1038/s41588-021-00852-9
 
 and the free **Posit Cloud** platform, you will:
 
