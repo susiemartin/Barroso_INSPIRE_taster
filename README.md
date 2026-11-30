@@ -1,20 +1,22 @@
-# Gene-Hunting Treasure Hunt: Investigating G6PD and HbA1c
+# Gene-Hunting Treasure Hunt: Investigating * *G6PD* * and HbA1c
 
 ## Overview
 
 Step into the role of a genetic detective!
 
-In this gene-hunting treasure hunt, you will explore real genetic data to investigate whether variants in the **G6PD** gene influence blood glucose regulation or whether they affect **HbA1c measurements independently of glucose levels**.
+In this gene-hunting treasure hunt, you will explore real genetic data to investigate whether variants in the * *G6PD* * gene influence blood glucose regulation or whether they affect HbA1c measurements independently of glucose levels.
 
 Using publicly available genome-wide association study (GWAS) summary statistics from:
 
-> Impact of common genetic determinants of Hemoglobin A1c on type 2 diabetes risk and diagnosis in ancestrally diverse populations: A transethnic genome-wide meta-analysis.
+>>>
+The Trans-Ancestral Genomic Architecture of Glycaemic Traits
 
-Wheeler E et al.
+Ji Chen et al.
 
-PLoS medicine 2017;14;9;e1002383
+Nature Genetics 2021
 
-PUBMED: 28898252; PMC: 5595282; DOI: 10.1371/journal.pmed.1002383
+PUBMED: 34059833; PMC: 7610958; DOI: 10.1038/s41588-021-00852-9
+>>>
 
 and the free **Posit Cloud** platform, you will:
 
@@ -121,25 +123,17 @@ To check R is running properly, in the console, type the following and press ent
 
 Open Posit Cloud and create a new project.
 
-Load the required packages:
-
-```r
-library(tidyverse)
-```
-
 Load the GWAS summary statistics:
 
 ```r
 afrfile <- "https://raw.githubusercontent.com/susiemartin/Barroso_INSPIRE_taster/refs/heads/main/HbA1c_METAL_AfricanAmerican_updatedSept2018_chr23.txt"
-afrdata <- read.csv(afrfile)
+afrdata <- read.csv(afrfile, header = TRUE, sep = "\t")
 ```
 
 Inspect the dataset:
 
 ```r
-glimpse(hba1c)
-
-head(hba1c)
+head(afrdata)
 ```
 
 ### Questions
