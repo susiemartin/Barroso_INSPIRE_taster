@@ -66,6 +66,51 @@ And does this relationship differ between ancestry groups?
 
 ---
 
+# Before the taster session
+
+You will need to register on Posit Cloud
+
+https://posit.cloud
+
+We will be using the R programming language through a piece of software called RStudio, hosted on a website called Posit Cloud, which is free to use. R is used widely for data analyses and statistics in medical research and it is free to download and very flexible in what you can use it for. In comparison to using something like Excel, R is better able to work with 100,000s of records, is easier to automate and can easily allow steps in your analyses to be shared with others.
+
+## Loading and using RStudio
+
+* Instructions derived from Green, H.D., 'Doctors as Data Scientists', https://github.com/hdg204/DoctorsAsDataScientists
+
+On the website https://posit.cloud, create a new RStudio project called Barroso Taster Session. This project is where you will be running the workshop commands, and saving your work.
+
+    Select “New RStudio Project” from the menu:
+
+image
+
+    You will get a message saying “Deploying project”
+
+    You will see the following window – image
+
+Command line vs script window
+
+    First, create a new "R script" file.
+
+image
+
+Your window should now look something like this.
+
+image
+
+There are two ways to run code in R. The script window (top left bit) allows you to write and save multiple lines of code to be executed in one batch. The console (bottom left bit) is useful for experimenting with code if you're not sure it will work. Put all of your answers in the script window so you can save a file called week1.R with this session's code.
+Simple commands
+
+    You can use R like a calculator.
+
+To check R is running properly, in the console, type the following and press enter:
+
+40+30
+
+    Try doing the same in the script window. What happens?
+
+    To run the command in the script window, click at the end of the line and then click the “Run” icon
+
 # Part 1: Load the Data
 
 Open Posit Cloud and create a new project.
@@ -79,7 +124,8 @@ library(tidyverse)
 Load the GWAS summary statistics:
 
 ```r
-hba1c <- read_tsv("hba1c_summary_stats.txt")
+eurofile <- "https://www.magicinvestigators.org/downloads/HbA1c_METAL_AfricanAmerican_updatedSept2018.txt.gz"
+eurodata <- read.csv(myfile)
 ```
 
 Inspect the dataset:
