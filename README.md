@@ -8,7 +8,13 @@ In this gene-hunting treasure hunt, you will explore real genetic data to invest
 
 Using publicly available genome-wide association study (GWAS) summary statistics from:
 
-> Wheeler E et al. PLoS Medicine (2017) 14:e1002383
+> Impact of common genetic determinants of Hemoglobin A1c on type 2 diabetes risk and diagnosis in ancestrally diverse populations: A transethnic genome-wide meta-analysis.
+
+Wheeler E et al.
+
+PLoS medicine 2017;14;9;e1002383
+
+PUBMED: 28898252; PMC: 5595282; DOI: 10.1371/journal.pmed.1002383
 
 and the free **Posit Cloud** platform, you will:
 
