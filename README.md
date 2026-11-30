@@ -8,7 +8,7 @@ In this gene-hunting treasure hunt, you will explore real genetic data to invest
 
 Using publicly available genome-wide association study (GWAS) summary statistics from:
 
->The Trans-Ancestral Genomic Architecture of Glycaemic Traits, Ji Chen et al. Nature Genetics 2021 PUBMED: 34059833; PMC: 7610958; DOI: 10.1038/s41588-021-00852-9
+>The Trans-Ancestral Genomic Architecture of Glycaemic Traits, Ji Chen et al. Nature Genetics (2021) PUBMED: 34059833; PMC: 7610958; DOI: 10.1038/s41588-021-00852-9
 
 and the Posit Cloud platform, you will:
 
@@ -106,7 +106,9 @@ There are two ways to run code in R. The script window (top-left box) allows you
 
 To check R is running properly, in the console, type the following and press enter:
 
+```r
 40+30
+```
 
 6. Try doing the same in the script window. What happens?
 
@@ -114,14 +116,14 @@ To check R is running properly, in the console, type the following and press ent
 
 # Part 1: Load the Data
 
-Open Posit Cloud and create a new project.
-
-Load the GWAS summary statistics:
+Read in the GWAS summary statistics data. I've stored this in the GitHub repository along with these instructions.
 
 ```r
 afrfile <- "https://raw.githubusercontent.com/susiemartin/Barroso_INSPIRE_taster/refs/heads/main/HbA1c_METAL_AfricanAmerican_updatedSept2018_chr23.txt"
 afrdata <- read.csv(afrfile, header = TRUE, sep = "\t")
 ```
+
+As GWAS summary statistics are generally VERY LARGE datasets (think 30 million genetic variants, totaling 30+GB!), the provided data has been filtered to chromosome X only (where the *G6PD* gene is located). The complete datasets are publicly available at https://www.magicinvestigators.org/downloads/index.html.
 
 Inspect the dataset:
 
@@ -137,23 +139,18 @@ head(afrdata)
 
 ---
 
-# Part 2: Locate G6PD
+# Part 2: Locate *G6PD*
 
-The G6PD gene is located on chromosome X.
+As previously mentioned, the *G6PD* gene is located on chromosome X (labelled chromosome 23 in this data). The data has already been filtered to this chromosome, but can be made even smaller by keeping only variants within a certain distance of the gene. For this, we need to know the base pair position of the gene on the chromosome.
 
 ```r
-g6pd_chr <- "X"
-
 g6pd_pos <- 154531390
 ```
 
-Create a dataset containing variants within ±1 Mb of G6PD.
+Create a dataset containing variants within ±1Mb (1 million base pairs) of *G6PD*.
 
 ```r
-g6pd_region <- hba1c %>%
- filter(CHR == "X") %>%
- filter(BP > g6pd_pos - 1000000,
-        BP < g6pd_pos + 1000000)
+g6pd_region <- afrdata[afrdata$pos > (g6pd_pos - 1000000) & afrdata$pos < (g6pd_pos + 1000000),]
 ```
 
 Check how many variants were identified:
@@ -164,9 +161,12 @@ nrow(g6pd_region)
 
 ### Questions
 
-1. Which variant has the smallest P-value?
-2. What is its effect size?
-3. Is the effect positive or negative?
+1. Which variant has the smallest P-value? Hint: Use the R function
+```r
+min()
+```
+3. What is its effect size?
+4. Is the effect positive or negative?
 
 ---
 
