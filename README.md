@@ -8,12 +8,9 @@ In this gene-hunting treasure hunt, you will explore real genetic data to invest
 
 Using publicly available genome-wide association study (GWAS) summary statistics from:
 
->The Trans-Ancestral Genomic Architecture of Glycaemic Traits
->Ji Chen et al.
->Nature Genetics 2021
->PUBMED: 34059833; PMC: 7610958; DOI: 10.1038/s41588-021-00852-9
+>The Trans-Ancestral Genomic Architecture of Glycaemic Traits, Ji Chen et al. Nature Genetics 2021 PUBMED: 34059833; PMC: 7610958; DOI: 10.1038/s41588-021-00852-9
 
-and the free **Posit Cloud** platform, you will:
+and the Posit Cloud platform, you will:
 
 - Explore GWAS summary statistics
 - Identify genetic signals near G6PD
@@ -53,13 +50,13 @@ Most genetic variants associated with HbA1c influence glucose metabolism.
 
 However, some variants affect red blood cell biology instead.
 
-One important example is **G6PD**, a gene involved in red blood cell function.
+One important example is *G6PD*, a gene involved in red blood cell function.
 
 ---
 
 ## Research Question
 
-### Does G6PD affect:
+### Does *G6PD* affect:
 
 - HbA1c?
 - Blood glucose?
@@ -71,29 +68,29 @@ And does this relationship differ between ancestry groups?
 
 # Before the taster session
 
-You will need to register for the free option on Posit Cloud
+You will need to register for Cloud Free (the free option) on Posit Cloud
 
 https://posit.cloud
 
-We will be using the R programming language through a piece of software called RStudio, hosted on a website called Posit Cloud, which is free to use. R is used widely for data analyses and statistics in medical research and it is free to download and very flexible in what you can use it for. In comparison to using something like Excel, R is better able to work with 100,000s of records, is easier to automate and can easily allow steps in your analyses to be shared with others.
-
 ## Loading and using RStudio
 
-* Instructions derived from Green, H.D., 'Doctors as Data Scientists', https://github.com/hdg204/DoctorsAsDataScientists
+*Instructions adapted from Green, H.D., 'Doctors as Data Scientists', https://github.com/hdg204/DoctorsAsDataScientists*
+
+We will be using the R programming language through a piece of software called RStudio, hosted on a website called Posit Cloud, which is free to use. R is used widely for data analyses and statistics in medical research and it is free to download and very flexible in what you can use it for. In comparison to using something like Excel, R is better able to work with 100,000s of records, is easier to automate and can easily allow steps in your analyses to be shared with others.
 
 On the website https://posit.cloud, create a new RStudio project called Barroso Taster Session. This project is where you will be running the workshop commands, and saving your work.
 
-    Select “New RStudio Project” from the menu:
+1. Select “New RStudio Project” from the menu:
 
 image
 
-    You will get a message saying “Deploying project”
+2. You will get a message saying “Deploying project”
 
-    You will see the following window – image
+3. You will see the following window – image
 
-Command line vs script window
+## Command line vs script window
 
-    First, create a new "R script" file.
+4. First, create a new "R script" file.
 
 image
 
@@ -101,18 +98,19 @@ Your window should now look something like this.
 
 image
 
-There are two ways to run code in R. The script window (top left bit) allows you to write and save multiple lines of code to be executed in one batch. The console (bottom left bit) is useful for experimenting with code if you're not sure it will work. Put all of your answers in the script window so you can save a file called week1.R with this session's code.
-Simple commands
+There are two ways to run code in R. The script window (top-left box) allows you to write and save multiple lines of code to be executed in one batch. The console (bottom-left box) is useful for experimenting with code if you're not sure it will work. Put all of your answers in the script window so you can save a file called taster.R with this session's code.
 
-    You can use R like a calculator.
+## Simple commands
+
+5. You can use R like a calculator.
 
 To check R is running properly, in the console, type the following and press enter:
 
 40+30
 
-    Try doing the same in the script window. What happens?
+6. Try doing the same in the script window. What happens?
 
-    To run the command in the script window, click at the end of the line and then click the “Run” icon
+7. To run the command in the script window, click at the end of the line and then click the “Run” icon.
 
 # Part 1: Load the Data
 
