@@ -130,8 +130,8 @@ library(tidyverse)
 Load the GWAS summary statistics:
 
 ```r
-eurofile <- "https://www.magicinvestigators.org/downloads/HbA1c_METAL_AfricanAmerican_updatedSept2018.txt.gz"
-eurodata <- read.csv(eurofile)
+afrfile <- "https://raw.githubusercontent.com/susiemartin/Barroso_INSPIRE_taster/refs/heads/main/HbA1c_METAL_AfricanAmerican_updatedSept2018_chr23.txt"
+afrdata <- read.csv(afrfile)
 ```
 
 Inspect the dataset:
