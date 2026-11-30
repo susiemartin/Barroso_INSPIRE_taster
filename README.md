@@ -13,7 +13,7 @@ Using publicly available genome-wide association study (GWAS) summary statistics
 and the Posit Cloud platform, you will:
 
 - Explore GWAS summary statistics
-- Identify genetic signals near G6PD
+- Identify genetic signals near *G6PD*
 - Create visualisations in R
 - Compare HbA1c and fasting glucose associations
 - Investigate differences across ancestry groups
@@ -203,7 +203,7 @@ Load fasting glucose summary statistics.
 glucose <- read_tsv("glucose_summary_stats.txt")
 ```
 
-Extract the top G6PD-associated variant from both datasets.
+Extract the top *G6PD*-associated variant from both datasets.
 
 Create a comparison table.
 
@@ -221,8 +221,8 @@ comparison
 
 ### Questions
 
-1. Is G6PD associated with HbA1c?
-2. Is G6PD associated with glucose?
+1. Is *G6PD* associated with HbA1c?
+2. Is *G6PD* associated with glucose?
 3. What does this suggest biologically?
 
 ---
@@ -262,7 +262,7 @@ determine:
 
 ### Questions
 
-1. Has G6PD previously been associated with HbA1c?
+1. Has *G6PD* previously been associated with HbA1c?
 2. Has it been associated with type 2 diabetes?
 3. Do your results agree with the published findings?
 
@@ -274,7 +274,7 @@ Consider the following:
 
 ### Scenario A
 
-G6PD influences glucose directly.
+*G6PD* influences glucose directly.
 
 You would expect:
 
@@ -283,7 +283,7 @@ You would expect:
 
 ### Scenario B
 
-G6PD influences red blood cell biology.
+*G6PD* influences red blood cell biology.
 
 You would expect:
 
@@ -340,8 +340,8 @@ Biological interpretation and conclusions
 
 # Expected Conclusion
 
-Students should discover that genetic variation near **G6PD** shows a strong association with **HbA1c** but often has little or no effect on **glucose levels**.
+Students should discover that genetic variation near *G6PD* shows a strong association with HbA1c but often has little or no effect on glucose levels.
 
-This suggests that G6PD primarily influences HbA1c through changes in red blood cell biology rather than through glucose regulation itself.
+This suggests that *G6PD* primarily influences HbA1c through changes in red blood cell biology rather than through glucose regulation itself.
 
 This project demonstrates how genetics can influence clinical biomarkers and highlights important considerations for precision medicine and diabetes diagnosis.
