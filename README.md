@@ -1,14 +1,14 @@
-# Gene-Hunting Treasure Hunt: Investigating * *G6PD* * and HbA1c
+# Gene-Hunting Treasure Hunt: Investigating *G6PD* and HbA1c
 
 ## Overview
 
 Step into the role of a genetic detective!
 
-In this gene-hunting treasure hunt, you will explore real genetic data to investigate whether variants in the * *G6PD* * gene influence blood glucose regulation or whether they affect HbA1c measurements independently of glucose levels.
+In this gene-hunting treasure hunt, you will explore real genetic data to investigate whether variants in the *G6PD* gene influence blood glucose regulation or whether they affect HbA1c measurements independently of glucose levels.
 
 Using publicly available genome-wide association study (GWAS) summary statistics from:
 
->>>
+>>
 The Trans-Ancestral Genomic Architecture of Glycaemic Traits
 
 Ji Chen et al.
@@ -16,7 +16,7 @@ Ji Chen et al.
 Nature Genetics 2021
 
 PUBMED: 34059833; PMC: 7610958; DOI: 10.1038/s41588-021-00852-9
->>>
+>>
 
 and the free **Posit Cloud** platform, you will:
 
