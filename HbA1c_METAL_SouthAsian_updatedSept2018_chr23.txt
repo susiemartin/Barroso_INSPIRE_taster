@@ -1,1 +1,0 @@
-snp	chr	pos	effect_allele	other_allele	eaf_hapmap_GIH	beta	stderr	pvalue
