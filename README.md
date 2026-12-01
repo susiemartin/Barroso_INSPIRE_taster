@@ -162,7 +162,7 @@ g6pd_pos <- 154531390
 Create a dataset containing variants within ±1Mb (1 million base pairs) of *G6PD*.
 
 ```r
-g6pd_region <- afrdata[afrdata$pos > (g6pd_pos - 1000000) & afrdata$pos < (g6pd_pos + 1000000),]
+g6pd_region <- afrdata[afrdata$base_pair_location > (g6pd_pos - 1000000) & afrdata$base_pair_location < (g6pd_pos + 1000000),]
 ```
 
 Check how many variants were identified:
@@ -177,8 +177,8 @@ nrow(g6pd_region)
 ```r
 min()
 ```
-3. What is its effect size?
-4. Is the effect positive or negative?
+2. What is its effect size?
+3. Is the effect positive or negative?
 
 ---
 
@@ -187,16 +187,23 @@ min()
 Create a regional association plot.
 
 ```r
-ggplot(g6pd_region,
-       aes(x = BP,
-           y = -log10(P))) +
- geom_point() +
- theme_minimal() +
- labs(
-   title = "Association signal near G6PD",
-   x = "Chromosome X position",
-   y = "-log10(P)"
- )
+plot(
+  g6pd_region$base_pair_location,
+  -log10(g6pd_region$p_value),
+  pch = 16,
+  col = "black",
+  xlab = "Chromosome X position",
+  ylab = expression(-log[10](P)),
+  main = "Association signal near G6PD"
+)
+lead <- which.min(g6pd_region$p_value)
+points(
+  g6pd_region$base_pair_location[lead],
+  -log10(g6pd_region$p_value[lead]),
+  pch = 16,
+  col = "red",
+  cex = 1.5
+)
 ```
 
 ### Questions
@@ -212,7 +219,8 @@ ggplot(g6pd_region,
 Load fasting glucose summary statistics.
 
 ```r
-glucose <- read_tsv("glucose_summary_stats.txt")
+afrglucfile <- "https://raw.githubusercontent.com/susiemartin/Barroso_INSPIRE_taster/main/MAGIC1000G_FG_AA_chrX.tsv.gz"
+afrglucdata <- fread(afrglucfile)
 ```
 
 Extract the top *G6PD*-associated variant from both datasets.
@@ -241,7 +249,7 @@ comparison
 
 # Part 5: Compare Across Ancestries
 
-Wheeler et al. analysed multiple ancestry groups.
+Wheeler et al. (2017) analysed multiple ancestry groups.
 
 Create a plot showing the effect size in different populations.
 
