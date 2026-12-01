@@ -248,8 +248,9 @@ comparison
 
 # Part 5: Compare Across Ancestries
 
-Wheeler et al. (2017) analysed multiple ancestry groups. Repeat parts 2-4 using the data provided for other ancestry groups:
-* EUR - Europeans
+Wheeler et al. (2017) analysed multiple ancestry groups. Repeat parts 2-4 using the HbA1c and fasting glucose data provided for European ancestry group (EUR).
+
+If you have time, also look at the other provided ancestry groups:
 * EAS - East Asians
 * HISP - Hispanics
 
