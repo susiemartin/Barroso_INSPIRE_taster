@@ -250,6 +250,8 @@ comparison
 
 Wheeler et al. (2017) analysed multiple ancestry groups. Repeat parts 2-4 using the data provided for other ancestry groups:
 * EUR - Europeans
+* EAS - East Asians
+* HISP - Hispanics
 
 Create a plot showing the effect size in different populations.
 
@@ -342,7 +344,7 @@ Background and hypothesis
 
 ## Slide 2
 
-Manhattan plot
+Manhattan plot - say how to save/export the plots!
 
 ## Slide 3
 
