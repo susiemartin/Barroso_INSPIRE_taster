@@ -118,7 +118,7 @@ To check R is running properly, in the console, type the following and press ent
 
 ## Packages
 
-When you load up R, you don't typically get any specialist functions to use. To load this very large dataset and do anything interesting with it, we need two packages, which first need to be installed.
+When you load up R, you don't typically get any specialist functions to use. To load the data and do anything interesting with it, we need three packages, which first need to be installed. The qqman package is very common in genetics and contains a lot of useful functions for visualising data. The others are used for accessing and reading the file.
 ```r
 install.packages("data.table")
 install.packages("R.utils")
@@ -128,11 +128,11 @@ A load of red text appears, just ignore it. Then, once the packages are installe
 library(data.table)
 library(R.utils)
 ```
-Now we have our packages loaded, we can read in the GWAS summary statistics data. I've stored this in the GitHub repository along with these instructions.
+Now we have our packages loaded, we can read in the GWAS summary statistics data. I've stored this in the GitHub repository along with these instructions. Let's start with using the African-American (AA) ancestry data for HbA1c:
 
 ```r
-afrfile <- "https://raw.githubusercontent.com/susiemartin/Barroso_INSPIRE_taster/main/MAGIC1000G_HbA1c_AA_chrX.tsv.gz"
-afrdata <- fread(afrfile)
+haafile <- "https://raw.githubusercontent.com/susiemartin/Barroso_INSPIRE_taster/main/MAGIC1000G_HbA1c_AA_chrX.tsv.gz"
+haadata <- fread(haafile)
 ```
 
 As GWAS summary statistics are generally VERY LARGE datasets (think 30 million genetic variants, totaling 30+GB!), the provided data has been filtered to chromosome X only (where the *G6PD* gene is located). The complete datasets are publicly available at https://www.magicinvestigators.org/downloads/index.html.
@@ -140,7 +140,7 @@ As GWAS summary statistics are generally VERY LARGE datasets (think 30 million g
 Inspect the dataset:
 
 ```r
-head(afrdata)
+head(haadata)
 ```
 
 ### Questions
@@ -162,7 +162,7 @@ g6pd_pos <- 154531390
 Create a dataset containing variants within ±1Mb (1 million base pairs) of *G6PD*.
 
 ```r
-g6pd_region <- afrdata[afrdata$base_pair_location > (g6pd_pos - 1000000) & afrdata$base_pair_location < (g6pd_pos + 1000000),]
+haadata <- afrdata[afrdata$base_pair_location > (g6pd_pos - 1000000) & afrdata$base_pair_location < (g6pd_pos + 1000000),]
 ```
 
 Check how many variants were identified:
@@ -184,7 +184,7 @@ min()
 
 # Part 3: Visualise the Signal
 
-Create a regional association plot.
+Create a Manhattan plot.
 
 ```r
 plot(
@@ -342,7 +342,7 @@ Background and hypothesis
 
 ## Slide 2
 
-Regional association plot
+Manhattan plot
 
 ## Slide 3
 
