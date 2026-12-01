@@ -116,6 +116,20 @@ To check R is running properly, in the console, type the following and press ent
 
 # Part 1: Load the Data
 
+## Packages
+
+When you load up R, you don't typically get any specialist functions to use. To load this very large dataset and do anything interesting with it, we need two packages, which first need to be installed.
+
+install.packages("data.table")
+install.packages("R.utils")
+
+A load of red text appears, just ignore it. Then, once the packages are installed, they need to be loaded.
+
+library(data.table)
+library('knitr')
+library('dplyr')
+
+Now we have our packages loaded, we can read in the data.
 Read in the GWAS summary statistics data. I've stored this in the GitHub repository along with these instructions.
 
 ```r
