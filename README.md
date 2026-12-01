@@ -131,8 +131,8 @@ library(R.utils)
 Now we have our packages loaded, we can read in the GWAS summary statistics data. I've stored this in the GitHub repository along with these instructions.
 
 ```r
-afrfile <- "https://raw.githubusercontent.com/susiemartin/Barroso_INSPIRE_taster/refs/heads/main/HbA1c_METAL_AfricanAmerican_updatedSept2018_chr23.txt"
-afrdata <- read.csv(afrfile, header = TRUE, sep = "\t")
+afrfile <- "https://raw.githubusercontent.com/susiemartin/Barroso_INSPIRE_taster/main/MAGIC1000G_HbA1c_AA_chrX.tsv.gz"
+afrdata <- fread(afrfile)
 ```
 
 As GWAS summary statistics are generally VERY LARGE datasets (think 30 million genetic variants, totaling 30+GB!), the provided data has been filtered to chromosome X only (where the *G6PD* gene is located). The complete datasets are publicly available at https://www.magicinvestigators.org/downloads/index.html.
@@ -153,7 +153,7 @@ head(afrdata)
 
 # Part 2: Locate *G6PD*
 
-As previously mentioned, the *G6PD* gene is located on chromosome X (labelled chromosome 23 in this data). The data has already been filtered to this chromosome, but can be made even smaller by keeping only variants within a certain distance of the gene. For this, we need to know the base pair position of the gene on the chromosome.
+As previously mentioned, the *G6PD* gene is located on chromosome X. The data has already been filtered to this chromosome, but can be made even smaller by keeping only variants within a certain distance of the gene. For this, we need to know the base pair position of the gene on the chromosome.
 
 ```r
 g6pd_pos <- 154531390
