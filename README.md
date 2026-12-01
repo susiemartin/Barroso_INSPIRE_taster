@@ -122,11 +122,13 @@ When you load up R, you don't typically get any specialist functions to use. To 
 ```r
 install.packages("data.table")
 install.packages("R.utils")
+install.packages("qqman")
 ```
 A load of red text appears, just ignore it. Then, once the packages are installed, they need to be loaded.
 ```r
 library(data.table)
 library(R.utils)
+library(qqman)
 ```
 Now we have our packages loaded, we can read in the GWAS summary statistics data. I've stored this in the GitHub repository along with these instructions. Let's start with using the African-American (AA) ancestry data for HbA1c:
 
@@ -187,22 +189,19 @@ min()
 Create a Manhattan plot.
 
 ```r
-plot(
-  g6pd_region$base_pair_location,
-  -log10(g6pd_region$p_value),
-  pch = 16,
-  col = "black",
-  xlab = "Chromosome X position",
-  ylab = expression(-log[10](P)),
-  main = "Association signal near G6PD"
-)
-lead <- which.min(g6pd_region$p_value)
-points(
-  g6pd_region$base_pair_location[lead],
-  -log10(g6pd_region$p_value[lead]),
-  pch = 16,
-  col = "red",
-  cex = 1.5
+lead_snp <- haadata$variant[which.min(haadata$p_value)]
+haadata$CHR <- 23
+manhattan(
+  haadata,
+  chr = "CHR",
+  bp = "base_pair_location",
+  p = "p_value",
+  snp = "variant",
+  main = "Manhattan plot for HbA1c in African Americans",
+  highlight = lead_snp,
+  genomewideline = TRUE,
+  suggestiveline = TRUE,
+  col = "steelblue4"
 )
 ```
 
@@ -216,14 +215,14 @@ points(
 
 # Part 4: Compare HbA1c and Glucose
 
-Load fasting glucose summary statistics.
+Load fasting glucose summary statistics for African American ancestry.
 
 ```r
-afrglucfile <- "https://raw.githubusercontent.com/susiemartin/Barroso_INSPIRE_taster/main/MAGIC1000G_FG_AA_chrX.tsv.gz"
-afrglucdata <- fread(afrglucfile)
+gaafile <- "https://raw.githubusercontent.com/susiemartin/Barroso_INSPIRE_taster/main/MAGIC1000G_FG_AA_chrX.tsv.gz"
+gaadata <- fread(gaafile)
 ```
 
-Extract the top *G6PD*-associated variant from both datasets.
+Run parts 2-3 with this data. What is the association for the SNP found for HbA1c above? extracting the top *G6PD*-associated variant from both datasets.
 
 Create a comparison table.
 
@@ -249,7 +248,8 @@ comparison
 
 # Part 5: Compare Across Ancestries
 
-Wheeler et al. (2017) analysed multiple ancestry groups.
+Wheeler et al. (2017) analysed multiple ancestry groups. Repeat parts 2-4 using the data provided for other ancestry groups:
+* EUR - Europeans
 
 Create a plot showing the effect size in different populations.
 
