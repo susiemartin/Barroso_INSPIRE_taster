@@ -84,17 +84,13 @@ On the website https://posit.cloud, create a new RStudio project called Barroso 
 
 2. You will get a message saying “Deploying project”
 
-3. You will see the following window – image
+3. Once the project has been created, you will see the main RStudio interface.
 
 ## Command line vs script window
 
 4. First, create a new "R script" file.
 
-image
-
-Your window should now look something like this.
-
-image
+Your window should now contain the script editor in the top-left panel and the console in the bottom-left panel.
 
 There are two ways to run code in R. The script window (top-left box) allows you to write and save multiple lines of code to be executed in one batch. The console (bottom-left box) is useful for experimenting with code if you're not sure it will work. Put all of your answers in the script window so you can save a file called taster.R with this session's code.
 
@@ -118,12 +114,14 @@ To check R is running properly, in the console, type the following and press ent
 
 When you load up R, you don't typically get any specialist functions to use. To load the data and do anything interesting with it, we need three packages, which first need to be installed. The qqman package is very common in genetics and contains a lot of useful functions for visualising data. The others are used for accessing and reading the file.
 ```r
+# install packages
 install.packages("data.table")
 install.packages("R.utils")
 install.packages("qqman")
 ```
 A load of red text appears, just ignore it. Then, once the packages are installed, they need to be loaded.
 ```r
+# load packages
 library(data.table)
 library(R.utils)
 library(qqman)
@@ -131,7 +129,8 @@ library(qqman)
 Now we have our packages loaded, we can read in the GWAS summary statistics data. I've stored this in the GitHub repository along with these instructions. Let's start with using the African-American (AA) ancestry data for HbA1c:
 
 ```r
-haafile <- "https://raw.githubusercontent.com/susiemartin/Barroso_INSPIRE_taster/main/MAGIC1000G_HbA1c_AA_chrX.tsv.gz"
+# read in AFR ancestry HbA1c summary statistics
+haafile <- "https://github.com/susiemartin/Barroso_INSPIRE_taster/main/MAGIC1000G_HbA1c_AA_chrX.tsv.gz"
 haadata <- fread(haafile)
 ```
 
