@@ -82,8 +82,6 @@ On the website https://posit.cloud, create a new RStudio project called Barroso 
 
 1. Select “New RStudio Project” from the menu:
 
-image
-
 2. You will get a message saying “Deploying project”
 
 3. You will see the following window – image
