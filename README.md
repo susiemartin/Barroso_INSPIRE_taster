@@ -130,7 +130,7 @@ Now we have our packages loaded, we can read in the GWAS summary statistics data
 
 ```r
 # read in AFR ancestry HbA1c summary statistics
-haafile <- "https://github.com/susiemartin/Barroso_INSPIRE_taster/main/MAGIC1000G_HbA1c_AA_chrX.tsv.gz"
+haafile <- "https://raw.githubusercontent.com/susiemartin/Barroso_INSPIRE_taster/refs/heads/main/MAGIC1000G_HbA1c_AA_chrX.tsv.gz"
 haadata <- fread(haafile)
 ```
 
