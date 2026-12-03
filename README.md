@@ -1,4 +1,4 @@
-# Gene-Hunting Treasure Hunt: Investigating *G6PD* and HbA1c
+# Gene-Hunting Treasure Hunt: Investigating the *G6PD* gene and HbA1c
 
 ## Overview
 
