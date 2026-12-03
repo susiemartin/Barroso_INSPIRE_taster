@@ -143,10 +143,12 @@ head(haadata)
 ```
 
 ### Questions
-
-1. How many variants are present?
-2. What columns describe the effect size?
-3. What column contains the P-value?
+<details> 
+  <summary>1. How many variants are present?  <\summary>
+    A1: 627,535
+</details>
+3. What columns describe the effect size?
+4. What column contains the P-value?
 
 ---
 
@@ -276,7 +278,7 @@ Using:
 
 - GWAS Catalog
 - Open Targets Genetics
-- Wheeler et al. (2017)
+- Wheeler E et al. PLoS Medicine (2017) 14:e1002383
 
 determine:
 
@@ -336,25 +338,16 @@ Should clinicians rely solely on HbA1c in populations where G6PD deficiency is c
 
 Prepare a short presentation (3–5 minutes) containing:
 
-## Slide 1
+* Slide 1 - Background and hypothesis
 
-Background and hypothesis
+* Slide 2 - Manhattan plot (N.B. you can export plots as shown below)
+IMAGE
 
-## Slide 2
+* Slide 3 - Lead SNP and comparison of results for HbA1c versus glucose
 
-Manhattan plot - say how to save/export the plots!
+* Slide 4 - Comparison across ancestries
 
-## Slide 3
-
-HbA1c versus glucose comparison
-
-## Slide 4
-
-Comparison across ancestries
-
-## Slide 5
-
-Biological interpretation and conclusions
+* Slide 5 - Biological interpretation and conclusions
 
 ---
 
