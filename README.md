@@ -141,7 +141,7 @@ head(haadata)
 
 ### Questions
 <details> 
-  <summary>1. How many variants are present?  <\summary>
+  <summary>1. How many variants are present?  </summary>
     A1: 627,535
 </details>
 3. What columns describe the effect size?
