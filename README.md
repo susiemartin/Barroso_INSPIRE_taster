@@ -56,7 +56,7 @@ One important example is *G6PD*, a gene on the X chromosome. Mutations in this g
 
 ## Research Question
 
-### Does *G6PD* affect:
+Does *G6PD* affect:
 
 - HbA1c?
 - Blood glucose?
