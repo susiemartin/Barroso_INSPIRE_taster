@@ -139,7 +139,7 @@ haafile <- "https://raw.githubusercontent.com/susiemartin/Barroso_INSPIRE_taster
 haadata <- fread(haafile)
 ```
 
-Your environment should now look like this:
+It is handy to give your R objects meaningful names (e.g. here we're using haadata to indicate its <ins>H<\ins>bA1c data for African Americans (<ins>AA<\ins>). Your environment should now look like this:
 
 
 ![alt text](https://github.com/susiemartin/Barroso_INSPIRE_taster/blob/main/images/posit_4.png)
