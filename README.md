@@ -50,7 +50,7 @@ Most genetic variants associated with HbA1c influence glucose metabolism.
 
 However, some variants affect red blood cell biology instead.
 
-One important example is *G6PD*, a gene involved in red blood cell function.
+One important example is *G6PD*, a gene on the X chromosome. Mutations in this gene cause G6PD deficiency, an inherited condition that can lead to hemolytic anemia when triggered.
 
 ---
 
@@ -155,21 +155,94 @@ p_value
 
 ---
 
-# Part 2: Locate *G6PD*
+# Part 2: Identify the Lead HbA1c SNP
 
-As previously mentioned, the *G6PD* gene is located on chromosome X. The data has already been filtered to this chromosome, but can be made even smaller by keeping only variants within a certain distance of the gene. For this, we need to know the base pair position of the gene on the chromosome.
+In a GWAS, the first step is to identify the variant with the strongest statistical evidence for association with the trait.
+
+Find the SNP with the smallest P-value in the dataset.
+
+Hint:
+
+```r
+which.min(haadata$p_value)
+```
+
+You may find it useful to save the result for use later:
+
+```r
+lead_snp <- haadata$variant[which.min(haadata$p_value)]
+
+lead_snp
+```
+
+You can also extract all information about the lead SNP:
+
+```r
+haadata[which.min(haadata$p_value),]
+```
+
+### Questions
+
+<details>
+<summary>Q4. Which variant has the smallest P-value?</summary>
+
+rs1050828
+
+</details>
+
+<details>
+<summary>Q5. What is its effect size (beta)?</summary>
+
+-0.307
+
+</details>
+
+<details>
+<summary>Q6. Is the effect positive or negative?</summary>
+
+Negative
+
+</details>
+
+<details>
+<summary>Q7. On which chromosome and at what position is the lead SNP located?</summary>
+
+Chromosome X, position 153764217
+
+</details>
+
+---
+
+# Part 3: Is the Lead SNP Near *G6PD*?
+
+Now investigate whether the lead SNP might influence *G6PD*.
+
+The *G6PD* gene is located on chromosome X at approximately:
 
 ```r
 g6pd_pos <- 154531390
 ```
 
-Create a dataset containing variants within ±1Mb (1 million base pairs) of *G6PD*.
+Calculate the distance between the lead SNP and *G6PD*.
+
+You can compare their positions manually, or use R.
 
 ```r
-haadata <- afrdata[afrdata$base_pair_location > (g6pd_pos - 1000000) & afrdata$base_pair_location < (g6pd_pos + 1000000),]
+lead_pos <- haadata$base_pair_location[which.min(haadata$p_value)]
+
+lead_pos - g6pd_pos
 ```
 
-Check how many variants were identified:
+Next, create a smaller dataset containing variants within ±1 Mb (1 million base pairs) of *G6PD*.
+
+```r
+g6pd_region <- haadata[
+  haadata$base_pair_location > (g6pd_pos - 1000000) &
+  haadata$base_pair_location < (g6pd_pos + 1000000),
+]
+```
+
+Check how many variants remain:
 
 ```r
 nrow(g6pd_region)
@@ -177,29 +250,46 @@ nrow(g6pd_region)
 
 ### Questions
 
-1. Which variant has the smallest P-value? Hint: Use the R function
-```r
-min()
-```
-2. What is its effect size?
-3. Is the effect positive or negative?
+<details>
+<summary>Q8. Does the lead SNP fall within ±1 Mb of *G6PD*?</summary>
+
+Yes
+
+</details>
+
+<details>
+<summary>Q9. How many variants remain after filtering?</summary>
+
+3,699
+
+</details>
+
+<details>
+<summary>Q10. Based on the location of the lead SNP, do you think *G6PD* might be the gene responsible for the association? Why or why not?</summary>
+
+Yes
+
+</details>
 
 ---
 
-# Part 3: Visualise the Signal
+# Part 4: Visualise the Signal
 
-Create a Manhattan plot.
+A Manhattan plot is one of the most common ways to visualise the results of a GWAS. Each dot represents a SNP.
+
+The x-axis shows the position of each variant along the chromosome.
+The y-axis shows the strength of evidence for association with the trait, measured as −log10(P-value).
+
+Because the tallest association signals resemble skyscrapers, the plot looks a bit like the skyline of Manhattan, which is where the name comes from.
 
 ```r
-lead_snp <- haadata$variant[which.min(haadata$p_value)]
-haadata$CHR <- 23
 manhattan(
   haadata,
-  chr = "CHR",
+  chr = 23,
   bp = "base_pair_location",
   p = "p_value",
   snp = "variant",
-  main = "Manhattan plot for HbA1c in African Americans",
+  main = "Manhattan Plot for HbA1c in African Americans",
   highlight = lead_snp,
   genomewideline = TRUE,
   suggestiveline = TRUE,
@@ -209,32 +299,71 @@ manhattan(
 
 ### Questions
 
-1. Can you see a clear association peak?
-2. Where is the strongest signal?
-3. What does a larger -log10(P) value mean?
+<details>
+<summary>Q11. Can you see a clear association peak?</summary>
+
+Yes
+
+</details>
+
+<details>
+<summary>Q12. Where is the strongest signal?</summary>
+
+XX
+
+</details>
+
+<details>
+<summary>Q13. What does a larger -log10(P) value mean?</summary>
+
+Stronger evidence that the variant is associated with the trait.
+
+</details>
+
+<details>
+<summary>Q14. Does the highlighted lead SNP correspond to the association peak?</summary>
+
+Yes
+
+</details>
 
 ---
 
-# Part 4: Compare HbA1c and Glucose
+# Part 5: Compare HbA1c and Glucose
 
-Load fasting glucose summary statistics for African American ancestry.
+Load fasting glucose summary statistics for African-American ancestry.
 
 ```r
-gaafile <- "https://raw.githubusercontent.com/susiemartin/Barroso_INSPIRE_taster/main/MAGIC1000G_FG_AA_chrX.tsv.gz"
+gaafile <- "https://raw.githubusercontent.com/susiemartin/Barroso_INSPIRE_taster/refs/heads/main/MAGIC1000G_FG_AA_chrX.tsv.gz"
+
 gaadata <- fread(gaafile)
 ```
 
-Run parts 2-3 with this data. What is the association for the SNP found for HbA1c above? extracting the top *G6PD*-associated variant from both datasets.
+Find the HbA1c lead SNP in the glucose dataset and compare the results.
 
-Create a comparison table.
+The following code extracts the corresponding row:
 
 ```r
-comparison <- tibble(
- Trait = c("HbA1c","Glucose"),
- Beta = c(hba1c_beta,
-          glucose_beta),
- P = c(hba1c_p,
-       glucose_p)
+glucose_result <- gaadata[
+  gaadata$variant == lead_snp,
+]
+
+glucose_result
+```
+
+Create a comparison table:
+
+```r
+comparison <- data.frame(
+  Trait = c("HbA1c", "Glucose"),
+  Beta = c(
+    haadata$beta[which.min(haadata$p_value)],
+    glucose_result$beta
+  ),
+  P = c(
+    min(haadata$p_value),
+    glucose_result$p_value
+  )
 )
 
 comparison
@@ -242,66 +371,114 @@ comparison
 
 ### Questions
 
-1. Is *G6PD* associated with HbA1c?
-2. Is *G6PD* associated with glucose?
-3. What does this suggest biologically?
+<details>
+<summary>Q15. Is the lead SNP significantly associated with HbA1c?</summary>
+
+Yes
+
+</details>
+
+<details>
+<summary>Q16. Is the same SNP significantly associated with fasting glucose?</summary>
+
+No
+
+</details>
+
+<details>
+<summary>Q17. Which trait shows the stronger association?</summary>
+
+HbA1c
+
+</details>
+
+<details>
+<summary>Q18. What does this suggest about how *G6PD* influences HbA1c?</summary>
+
+It does not influence glucose metabolism, so may affect HbA1c via red blood cell biology.
+
+</details>
 
 ---
 
-# Part 5: Compare Across Ancestries
+# Part 6: Compare Across Ancestries
 
-Wheeler et al. (2017) analysed multiple ancestry groups. Repeat parts 2-4 using the HbA1c and fasting glucose data provided for European ancestry group (EUR).
+Repeat Parts 2–5 using the European ancestry (EUR) datasets provided.
 
-If you have time, also look at the other provided ancestry groups:
-* EAS - East Asians
-* HISP - Hispanics
+Create a summary table containing:
 
-Create a plot showing the effect size in different populations.
-
-```r
-ggplot(ancestry_results,
-       aes(x = ancestry,
-           y = beta,
-           fill = ancestry)) +
- geom_col() +
- theme_minimal()
-```
+- Lead SNP
+- Effect size
+- P-value
+- Allele frequency (if available)
 
 ### Questions
 
-1. Which ancestry group has the largest effect?
-2. Which has the smallest effect?
-3. Why might the results differ between populations?
+<details>
+<summary>Q19. Which ancestry group shows the largest effect on HbA1c?</summary>
+
+African American (AA)
+
+</details>
+
+<details>
+<summary>Q20. Which ancestry group shows the smallest effect?</summary>
+
+European (EUR)
+
+</details>
+
+<details>
+<summary>Q21. Are the lead SNPs the same across ancestry groups?</summary>
+
+ANSWER
+
+</details>
+
+<details>
+<summary>Q22. Why might the results differ between populations?</summary>
+
+Prevalence of G6PD deficiency differs across ancestry groups.
+
+</details>
 
 ---
 
-# Part 6: Investigate the Literature
+# Part 7: Investigate the Literature
 
 Using:
 
 - GWAS Catalog
 - Open Targets Genetics
-- Wheeler E et al. PLoS Medicine (2017) 14:e1002383
+- Wheeler, et al. "Impact of common genetic determinants of Hemoglobin A1c on type 2 diabetes risk and diagnosis in ancestrally diverse populations: A transethnic genome-wide meta-analysis." PLoS medicine 14.9 (2017): e1002383.
 
-determine:
+determine whether your findings match previously published results.
 
 ### Questions
 
-1. Has *G6PD* previously been associated with HbA1c?
-2. Has it been associated with type 2 diabetes?
-3. Do your results agree with the published findings?
+<details>
+<summary>Q23. Has *G6PD* previously been associated with HbA1c?</summary>
+
+Yes
+
+</details>
+
+<details>
+<summary>Q24. Do your results agree with the published literature?</summary>
+
+Yes
+
+</details>
 
 ---
 
 # Biological Interpretation
 
-Consider the following:
-
 ### Scenario A
 
 *G6PD* influences glucose directly.
 
-You would expect:
+Expected findings:
 
 - HbA1c association
 - Glucose association
@@ -310,14 +487,19 @@ You would expect:
 
 *G6PD* influences red blood cell biology.
 
-You would expect:
+Expected findings:
 
 - Strong HbA1c association
 - Weak or absent glucose association
 
 ### Question
 
-Which explanation is more consistent with your findings?
+<details>
+<summary>Q25. Which biological explanation is most consistent with your findings?</summary>
+
+Scenario B
+
+</details>
 
 ---
 
@@ -328,6 +510,11 @@ Research:
 - G6PD deficiency
 - Red blood cell lifespan
 - HbA1c measurement
+
+If time allows, investigate and compare other ancestry groups using the data provided for:
+
+- EAS (East Asian)
+- HISP (Hispanic)
 
 ### Discussion
 
@@ -343,21 +530,10 @@ Prepare a short presentation (3–5 minutes) containing:
 
 * Slide 1 - Background and hypothesis
 
-* Slide 2 - Manhattan plot (N.B. you can export plots as shown below)
-IMAGE
+* Slide 2 - Manhattan plot
 
-* Slide 3 - Lead SNP and comparison of results for HbA1c versus glucose
+* Slide 3 - HbA1c versus glucose comparison
 
 * Slide 4 - Comparison across ancestries
 
 * Slide 5 - Biological interpretation and conclusions
-
----
-
-# Expected Conclusion
-
-Students should discover that genetic variation near *G6PD* shows a strong association with HbA1c but often has little or no effect on glucose levels.
-
-This suggests that *G6PD* primarily influences HbA1c through changes in red blood cell biology rather than through glucose regulation itself.
-
-This project demonstrates how genetics can influence clinical biomarkers and highlights important considerations for precision medicine and diabetes diagnosis.
