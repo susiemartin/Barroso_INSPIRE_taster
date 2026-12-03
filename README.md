@@ -280,7 +280,7 @@ A Manhattan plot is one of the most common ways to visualise the results of a GW
 The x-axis shows the position of each variant along the chromosome.
 The y-axis shows the strength of evidence for association with the trait, measured as −log10(P-value).
 
-Because the tallest association signals resemble skyscrapers, the plot looks a bit like the skyline of Manhattan, which is where the name comes from.
+Let's create a Manhattan plot for these GWAS results along the X chromosome:
 
 ```r
 manhattan(
