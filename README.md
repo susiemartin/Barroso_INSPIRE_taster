@@ -92,7 +92,11 @@ On the website https://posit.cloud, create a new RStudio project called Barroso 
 
 4. First, create a new "R script" file.
 
+![alt text](https://github.com/susiemartin/Barroso_INSPIRE_taster/blob/main/images/posit_2.png)
+
 Your window should now contain the script editor in the top-left panel and the console in the bottom-left panel.
+
+![alt text](https://github.com/susiemartin/Barroso_INSPIRE_taster/blob/main/images/posit_3.png)
 
 There are two ways to run code in R. The script window (top-left box) allows you to write and save multiple lines of code to be executed in one batch. The console (bottom-left box) is useful for experimenting with code if you're not sure it will work. Put all of your answers in the script window so you can save a file called taster.R with this session's code.
 
@@ -132,6 +136,8 @@ Now we have our packages loaded, we can read in the GWAS summary statistics data
 haafile <- "https://raw.githubusercontent.com/susiemartin/Barroso_INSPIRE_taster/refs/heads/main/MAGIC1000G_HbA1c_AA_chrX.tsv.gz"
 haadata <- fread(haafile)
 ```
+
+![alt text](https://github.com/susiemartin/Barroso_INSPIRE_taster/blob/main/images/posit_4.png)
 
 As GWAS summary statistics are generally VERY LARGE datasets (think 30 million genetic variants, totaling 30+GB!), the provided data has been filtered to chromosome X only (where the *G6PD* gene is located). The complete datasets are publicly available at https://www.magicinvestigators.org/downloads/index.html.
 
