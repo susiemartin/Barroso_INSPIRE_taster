@@ -114,14 +114,12 @@ To check R is running properly, in the console, type the following and press ent
 
 When you load up R, you don't typically get any specialist functions to use. To load the data and do anything interesting with it, we need three packages, which first need to be installed. The qqman package is very common in genetics and contains a lot of useful functions for visualising data. The others are used for accessing and reading the file.
 ```r
-# install packages
 install.packages("data.table")
 install.packages("R.utils")
 install.packages("qqman")
 ```
 A load of red text appears, just ignore it. Then, once the packages are installed, they need to be loaded.
 ```r
-# load packages
 library(data.table)
 library(R.utils)
 library(qqman)
@@ -129,7 +127,6 @@ library(qqman)
 Now we have our packages loaded, we can read in the GWAS summary statistics data. I've stored this in the GitHub repository along with these instructions. Let's start with using the African-American (AA) ancestry data for HbA1c:
 
 ```r
-# read in AFR ancestry HbA1c summary statistics
 haafile <- "https://raw.githubusercontent.com/susiemartin/Barroso_INSPIRE_taster/refs/heads/main/MAGIC1000G_HbA1c_AA_chrX.tsv.gz"
 haadata <- fread(haafile)
 ```
