@@ -139,7 +139,7 @@ haafile <- "https://raw.githubusercontent.com/susiemartin/Barroso_INSPIRE_taster
 haadata <- fread(haafile)
 ```
 
-It is handy to give your R objects meaningful names (e.g. here we're using haadata to indicate its <ins>H<\ins>bA1c data for African Americans (<ins>AA<\ins>). Your environment should now look like this:
+It is handy to give your R objects meaningful names (e.g. here we're using haadata to indicate its <ins>H</ins>bA1c data for African Americans (<ins>AA</ins>). Your environment should now look like this:
 
 
 ![alt text](https://github.com/susiemartin/Barroso_INSPIRE_taster/blob/main/images/posit_4.png)
@@ -174,7 +174,7 @@ In a GWAS, the first step is to identify the variant with the strongest statisti
 
 Find the SNP with the smallest P-value in the dataset.
 
-Hint:
+Hint: to find the row number containing this variant use
 
 ```r
 which.min(haadata$p_value)
@@ -293,22 +293,21 @@ A Manhattan plot is one of the most common ways to visualise the results of a GW
 The x-axis shows the position of each variant along the chromosome.
 The y-axis shows the strength of evidence for association with the trait, measured as −log10(P-value).
 
-Let's create a Manhattan plot for these GWAS results along the X chromosome:
+Let's create a Manhattan plot for these GWAS results along the X chromosome. This function requires that the X chromosome is labelled numerically (so chromosome 23) - so let's add a column for that first.
 
 ```r
+haadata$CHR <- 23
 manhattan(
   haadata,
-  chr = 23,
+  chr = "CHR",
   bp = "base_pair_location",
   p = "p_value",
   snp = "variant",
   main = "Manhattan Plot for HbA1c in African Americans",
-  highlight = lead_snp,
-  genomewideline = TRUE,
-  suggestiveline = TRUE,
-  col = "steelblue4"
+  highlight = lead_snp
 )
 ```
+Above, you can change the title ('main') to something meaningful. The blue and red horizontal lines on the plot represent suggestive and genome-wide (p=5E-8) significance levels respectively, where the latter is the standard threshold for genome-wide statistical significance.
 
 ### Questions
 
@@ -523,7 +522,8 @@ Prepare a short presentation (3–5 minutes) containing:
 
 * Slide 1 - Background and hypothesis
 
-* Slide 2 - Manhattan plot
+* Slide 2 - Manhattan plot. Hint: you can export plots made in R as follows:
+![alt text](https://github.com/susiemartin/Barroso_INSPIRE_taster/blob/main/images/posit_5.png)
 
 * Slide 3 - Lead SNP and HbA1c versus glucose comparison
 
