@@ -94,7 +94,7 @@ On the website https://posit.cloud, create a new RStudio project called Barroso 
 
 ![alt text](https://github.com/susiemartin/Barroso_INSPIRE_taster/blob/main/images/posit_2.png)
 
-Your window should now contain the script editor in the top-left panel and the console in the bottom-left panel.
+Your window should now look something like this:
 
 ![alt text](https://github.com/susiemartin/Barroso_INSPIRE_taster/blob/main/images/posit_3.png)
 
@@ -137,6 +137,7 @@ haafile <- "https://raw.githubusercontent.com/susiemartin/Barroso_INSPIRE_taster
 haadata <- fread(haafile)
 ```
 
+Your environment should now look like this:
 ![alt text](https://github.com/susiemartin/Barroso_INSPIRE_taster/blob/main/images/posit_4.png)
 
 As GWAS summary statistics are generally VERY LARGE datasets (think 30 million genetic variants, totaling 30+GB!), the provided data has been filtered to chromosome X only (where the *G6PD* gene is located). The complete datasets are publicly available at https://www.magicinvestigators.org/downloads/index.html.
