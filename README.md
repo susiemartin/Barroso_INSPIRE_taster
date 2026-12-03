@@ -265,9 +265,9 @@ Yes
 </details>
 
 <details>
-<summary>Q10. Based on the location of the lead SNP, do you think *G6PD* might be the gene responsible for the association? Why or why not?</summary>
+<summary>Q10. Based on the location of the lead SNP, do you think *G6PD* might be the gene responsible for the association? Why or why not? (Hint: You can search for the SNP on the dbSNP database at https://www.ncbi.nlm.nih.gov/snp/)</summary>
 
-Yes
+Yes - it is nearby and *G6PD* is listed as its gene on dbSNP.
 
 </details>
 
@@ -307,21 +307,14 @@ Yes
 </details>
 
 <details>
-<summary>Q12. Where is the strongest signal?</summary>
-
-XX
-
-</details>
-
-<details>
-<summary>Q13. What does a larger -log10(P) value mean?</summary>
+<summary>Q12. What does a larger -log10(P) value mean?</summary>
 
 Stronger evidence that the variant is associated with the trait.
 
 </details>
 
 <details>
-<summary>Q14. Does the highlighted lead SNP correspond to the association peak?</summary>
+<summary>Q13. Does the highlighted lead SNP correspond to the association peak?</summary>
 
 Yes
 
@@ -372,28 +365,28 @@ comparison
 ### Questions
 
 <details>
-<summary>Q15. Is the lead SNP significantly associated with HbA1c?</summary>
+<summary>Q14. Is the lead SNP significantly associated with HbA1c?</summary>
 
 Yes
 
 </details>
 
 <details>
-<summary>Q16. Is the same SNP significantly associated with fasting glucose?</summary>
+<summary>Q15. Is the same SNP significantly associated with fasting glucose?</summary>
 
 No
 
 </details>
 
 <details>
-<summary>Q17. Which trait shows the stronger association?</summary>
+<summary>Q16. Which trait shows the stronger association?</summary>
 
 HbA1c
 
 </details>
 
 <details>
-<summary>Q18. What does this suggest about how *G6PD* influences HbA1c?</summary>
+<summary>Q17. What does this suggest about how *G6PD* influences HbA1c?</summary>
 
 It does not influence glucose metabolism, so may affect HbA1c via red blood cell biology.
 
@@ -403,7 +396,17 @@ It does not influence glucose metabolism, so may affect HbA1c via red blood cell
 
 # Part 6: Compare Across Ancestries
 
-Repeat Parts 2–5 using the European ancestry (EUR) datasets provided.
+Repeat Parts 2–5 using the European ancestry (EUR) datasets provided. You can read in the data as follows
+
+```r
+heurfile <- "https://raw.githubusercontent.com/susiemartin/Barroso_INSPIRE_taster/refs/heads/main/MAGIC1000G_HbA1c_EUR_chrX.tsv.gz"
+
+heurdata <- fread(heurfile)
+
+geurfile <- "https://raw.githubusercontent.com/susiemartin/Barroso_INSPIRE_taster/refs/heads/main/MAGIC1000G_FG_EUR_chrX.tsv.gz"
+
+geurdata <- fread(geurfile)
+```
 
 Create a summary table containing:
 
@@ -415,28 +418,21 @@ Create a summary table containing:
 ### Questions
 
 <details>
-<summary>Q19. Which ancestry group shows the largest effect on HbA1c?</summary>
+<summary>Q18. Which ancestry group shows the largest effect on HbA1c?</summary>
 
 African American (AA)
 
 </details>
 
 <details>
-<summary>Q20. Which ancestry group shows the smallest effect?</summary>
+<summary>Q19. Which ancestry group shows the smallest effect?</summary>
 
 European (EUR)
 
 </details>
 
 <details>
-<summary>Q21. Are the lead SNPs the same across ancestry groups?</summary>
-
-ANSWER
-
-</details>
-
-<details>
-<summary>Q22. Why might the results differ between populations?</summary>
+<summary>Q20. Why might the results differ between populations?</summary>
 
 Prevalence of G6PD deficiency differs across ancestry groups.
 
@@ -457,14 +453,14 @@ determine whether your findings match previously published results.
 ### Questions
 
 <details>
-<summary>Q23. Has *G6PD* previously been associated with HbA1c?</summary>
+<summary>Q21. Has *G6PD* previously been associated with HbA1c?</summary>
 
 Yes
 
 </details>
 
 <details>
-<summary>Q24. Do your results agree with the published literature?</summary>
+<summary>Q22. Do your results agree with the published literature?</summary>
 
 Yes
 
@@ -495,7 +491,7 @@ Expected findings:
 ### Question
 
 <details>
-<summary>Q25. Which biological explanation is most consistent with your findings?</summary>
+<summary>Q23. Which biological explanation is most consistent with your findings?</summary>
 
 Scenario B
 
@@ -511,10 +507,10 @@ Research:
 - Red blood cell lifespan
 - HbA1c measurement
 
-If time allows, investigate and compare other ancestry groups using the data provided for:
+If time allows, investigate and compare your results with other ancestry groups using the data provided for:
 
-- EAS (East Asian)
-- HISP (Hispanic)
+- EAS (East Asian) [files MAGIC1000G_*_EAS_chrX.tsv.gz]
+- HISP (Hispanic) [files MAGIC1000G_*_HISP_chrX.tsv.gz]
 
 ### Discussion
 
