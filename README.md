@@ -322,7 +322,7 @@ Yes
 
 ---
 
-# Part 5: Compare HbA1c and Glucose
+# Part 5: Compare HbA1c and Fasting Glucose
 
 Load fasting glucose summary statistics for African-American ancestry.
 
@@ -332,7 +332,7 @@ gaafile <- "https://raw.githubusercontent.com/susiemartin/Barroso_INSPIRE_taster
 gaadata <- fread(gaafile)
 ```
 
-Find the HbA1c lead SNP in the glucose dataset and compare the results.
+Find the lead SNP for HbA1c you identified in Part 2 (lead_snp) in the fasting glucose dataset and compare the results.
 
 The following code extracts the corresponding row:
 
@@ -386,7 +386,7 @@ HbA1c
 </details>
 
 <details>
-<summary>Q17. What does this suggest about how *G6PD* influences HbA1c?</summary>
+<summary>Q17. What does this suggest about how the G6PD gene influences HbA1c?</summary>
 
 It does not influence glucose metabolism, so may affect HbA1c via red blood cell biology.
 
@@ -413,7 +413,7 @@ Create a summary table containing:
 - Lead SNP
 - Effect size
 - P-value
-- Allele frequency (if available)
+- Allele frequency (if available) [the effect_allele_frequency column]
 
 ### Questions
 
@@ -453,7 +453,7 @@ determine whether your findings match previously published results.
 ### Questions
 
 <details>
-<summary>Q21. Has *G6PD* previously been associated with HbA1c?</summary>
+<summary>Q21. Has the G6PD gene previously been associated with HbA1c?</summary>
 
 Yes
 
@@ -528,7 +528,7 @@ Prepare a short presentation (3–5 minutes) containing:
 
 * Slide 2 - Manhattan plot
 
-* Slide 3 - HbA1c versus glucose comparison
+* Slide 3 - Lead SNP and HbA1c versus glucose comparison
 
 * Slide 4 - Comparison across ancestries
 
