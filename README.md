@@ -50,7 +50,7 @@ Most genetic variants associated with HbA1c influence glucose metabolism.
 
 However, some variants affect red blood cell biology instead.
 
-One important example is *G6PD*, a gene on the X chromosome. Mutations in this gene cause G6PD deficiency, an inherited condition that can lead to hemolytic anemia when triggered.
+One important example is *G6PD*, a gene on the X chromosome. Mutations in this gene cause G6PD deficiency, an inherited condition that can lead to haemolytic anemia when triggered.
 
 ---
 
@@ -82,6 +82,8 @@ On the website https://posit.cloud, create a new RStudio project called Barroso 
 
 1. Select “New RStudio Project” from the menu:
 
+![alt text](https://github.com/susiemartin/Barroso_INSPIRE_taster/blob/main/images/posit_1.png)
+
 3. You will get a message saying “Deploying Project”
 
 4. Once the project has been created, you will see the main RStudio interface.
@@ -91,8 +93,12 @@ On the website https://posit.cloud, create a new RStudio project called Barroso 
 4. First, create a new "R script" file.
 
 
+![alt text](https://github.com/susiemartin/Barroso_INSPIRE_taster/blob/main/images/posit_2.png)
+
 Your window should now look something like this:
 
+
+![alt text](https://github.com/susiemartin/Barroso_INSPIRE_taster/blob/main/images/posit_3.png)
 
 There are two ways to run code in R. The script window (top-left box) allows you to write and save multiple lines of code to be executed in one batch. The console (bottom-left box) is useful for experimenting with code if you're not sure it will work. Put all of your answers in the script window so you can save a file called taster.R with this session's code.
 
@@ -134,6 +140,9 @@ haadata <- fread(haafile)
 ```
 
 Your environment should now look like this:
+
+
+![alt text](https://github.com/susiemartin/Barroso_INSPIRE_taster/blob/main/images/posit_4.png)
 
 As GWAS summary statistics are generally VERY LARGE datasets (think 30 million genetic variants, totaling 30+GB!), the provided data has been filtered to chromosome X only (where the *G6PD* gene is located). The complete datasets are publicly available at https://www.magicinvestigators.org/downloads/index.html.
 
