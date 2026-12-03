@@ -19,7 +19,7 @@ and the Posit Cloud platform, you will:
 - Investigate differences across ancestry groups
 - Compare your findings with published literature and the GWAS Catalog
 
-At the end of the session, you will present your discoveries to the lab.
+At the end of the session, you can present your discoveries to the lab (ideas for slides are at the end of this readme!)
 
 ---
 
@@ -520,13 +520,14 @@ Should clinicians rely solely on HbA1c in populations where G6PD deficiency is c
 
 Prepare a short presentation (3–5 minutes) containing:
 
-* Slide 1 - Background and hypothesis
+**Slide 1** - Background and hypothesis
 
-* Slide 2 - Manhattan plot. Hint: you can export plots made in R as follows:
+**Slide 2** - Manhattan plot. Hint: you can export plots made in R as follows:
+
 ![alt text](https://github.com/susiemartin/Barroso_INSPIRE_taster/blob/main/images/posit_5.png)
 
-* Slide 3 - Lead SNP and HbA1c versus glucose comparison
+**Slide 3** - Lead SNP and HbA1c versus glucose comparison
 
-* Slide 4 - Comparison across ancestries
+**Slide 4** - Comparison across ancestries
 
-* Slide 5 - Biological interpretation and conclusions
+**Slide 5** - Biological interpretation and conclusions
