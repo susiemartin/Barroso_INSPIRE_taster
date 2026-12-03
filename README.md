@@ -344,23 +344,7 @@ glucose_result <- gaadata[
 glucose_result
 ```
 
-Create a comparison table:
-
-```r
-comparison <- data.frame(
-  Trait = c("HbA1c", "Glucose"),
-  Beta = c(
-    haadata$beta[which.min(haadata$p_value)],
-    glucose_result$beta
-  ),
-  P = c(
-    min(haadata$p_value),
-    glucose_result$p_value
-  )
-)
-
-comparison
-```
+Create a comparison table containing the effect sizes (beta) and p-values for this variant for HbA1c and fasting glucose. You can do this manually or in R.
 
 ### Questions
 
@@ -408,7 +392,7 @@ geurfile <- "https://raw.githubusercontent.com/susiemartin/Barroso_INSPIRE_taste
 geurdata <- fread(geurfile)
 ```
 
-Create a summary table containing:
+Create a summary table (manually or in R) containing:
 
 - Lead SNP
 - Effect size
