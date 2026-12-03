@@ -141,13 +141,17 @@ head(haadata)
 
 ### Questions
 <details> 
- <summary>1. How many variants are present?  </summary>
-    A1: 627,535
-
-<summary>3. What columns describe the effect size?</summary>
-A2: bob
+<summary>Q1. How many variants are present?  </summary>
+627,535
 </details>
-5. What column contains the P-value?
+<details> 
+<summary>Q2. What columns describe the effect size?</summary>
+beta
+</details>
+<details> 
+<summary>Q3. What column contains the P-value?</summary>
+p_value
+</details>
 
 ---
 
